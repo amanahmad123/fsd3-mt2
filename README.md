@@ -2,106 +2,142 @@
 
 Full Stack Development MT2 practical project built with React (Vite), Node.js, Express, MongoDB and Mongoose.
 
+## 🚀 Live Deployment
+
+| Component | Status | URL |
+|---|---|---|
+| Frontend | Deployed | [Open Frontend](https://frontend-iota-henna-33.vercel.app/) |
+| Backend | Deployed – Troubleshooting | [Open Backend](https://backend-pink-chi-28.vercel.app/) |
+
 ## Features
+
 - Submit campus facility complaints; new records default to `Pending`.
 - List, search by roll number, filter by category/status, view details, update status and delete complaints.
 - Dashboard counts for total, pending, in-progress and resolved complaints.
 - Mongoose validation and automatic `createdAt` / `updatedAt` timestamps.
 
+## Technology Stack
+
+- Frontend: React.js + Vite
+- Backend: Node.js + Express.js
+- Database: MongoDB Atlas
+- ODM: Mongoose
+- Deployment: Vercel
+- Version Control: Git + GitHub
+
 ## Prerequisites
+
 - Node.js 18 or newer and npm
 - MongoDB Atlas account or local MongoDB instance
 
-## 1. Configure the backend
+## 1. Configure the Backend
+
 ```bash
 cd backend
 npm install
 ```
-Copy `.env.example` to `.env` and set `MONGODB_URI` to your MongoDB connection string. The database name is `CampusComplaintDB` and MongoDB creates the `complaints` collection when the first complaint is inserted.
+
+Copy `.env.example` to `.env` and configure your MongoDB connection string.
 
 Example `.env`:
+
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://YOUR_USER:YOUR_PASSWORD@YOUR_CLUSTER/CampusComplaintDB?retryWrites=true&w=majority
-CLIENT_URL=http://localhost:5173
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_URL=http://localhost:7239
 ```
+
 Start the API:
+
 ```bash
 npm run dev
 ```
-The API runs at `http://localhost:5000`.
 
-## 2. Configure the frontend
+The backend runs at:
+
+`http://localhost:5000`
+
+## 2. Configure the Frontend
+
 Open a second terminal from the project root:
+
 ```bash
 cd frontend
 npm install
 ```
-Copy `frontend/.env.example` to `frontend/.env` (optional for local development; the default is `http://localhost:5000/api`). Then run:
+
+Configure `frontend/.env` if necessary.
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
 ```bash
 npm run dev
 ```
-Open the URL printed by Vite, usually `http://localhost:5173`.
 
-## API endpoints
+Open the URL printed by Vite, usually:
+
+`http://localhost:7239`
+
+## 3. API Endpoints
+
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | `/api/complaints` | Create a complaint |
-| GET | `/api/complaints` | List complaints; optional `rollNumber`, `category`, `status` query filters |
+| GET | `/api/complaints` | List complaints |
 | GET | `/api/complaints/:id` | Get complaint details |
 | PUT | `/api/complaints/:id` | Update complaint fields/status |
 | DELETE | `/api/complaints/:id` | Delete a complaint |
-| GET | `/api/dashboard` | Return total/pending/inProgress/resolved counts |
+| GET | `/api/dashboard` | Return complaint statistics |
 
-## Render deployment
-1. Push this repository to GitHub.
-2. On Render, create a **Web Service** from the repository. Set root directory to `backend`, build command `npm install`, start command `npm start`. Add `MONGODB_URI` and `CLIENT_URL` environment variables. `CLIENT_URL` should be the deployed frontend URL.
-3. Create a **Static Site** from the same repository. Set root directory to `frontend`, build command `npm install && npm run build`, publish directory `dist`. Add `VITE_API_URL=https://YOUR-BACKEND.onrender.com/api`.
-4. Redeploy the frontend after setting `VITE_API_URL`. Update the backend `CLIENT_URL` to the exact frontend URL and redeploy the backend.
-5. Test creating, listing, viewing, updating and deleting a complaint on the deployed site.
+## 4. Deployment Configuration
 
-## GitHub submission
-Run these commands from the `fsd3-mt2` project root:
-```bash
-git init
-git add .
-git commit -m "Build campus facility complaint management system"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/fsd3-mt2.git
-git push -u origin main
+### Frontend
+
+Live URL:
+
+https://frontend-iota-henna-33.vercel.app/
+
+### Backend
+
+Live URL:
+
+https://backend-pink-chi-28.vercel.app/
+
+Backend environment variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_URL=https://frontend-iota-henna-33.vercel.app
 ```
-Do not commit `.env`, database credentials, or `node_modules`. Replace the footer placeholders in `frontend/src/App.jsx` with your actual name and roll number before submission.
 
-## Important note about the examination PDF
-The functional requirements describe a **Campus Facility Complaint Management System** and specify complaint APIs. The evaluation table separately mentions “Event REST APIs” and “Student Registration REST APIs”, and the final submission paragraph says “Campus Event Registration System”. These labels conflict with the main problem statement. This implementation follows the detailed complaint-management requirements. Ask your instructor whether those two evaluation rows are a typo or whether additional event/student-registration APIs are expected.
+Vercel manages the backend execution environment and does not require the local `PORT=5000` setting.
 
+## 5. Known Issues
 
+### Backend HTTP 500 Error
 
-## ⚠️ Deployment Status & Known Issues
-
-### Current Deployment
-
-| Component | Status | URL |
-|---|---|---|
-| Frontend | Deployed | [Live Frontend](https://frontend-iota-henna-33.vercel.app/) |
-| Backend | Deployed – Troubleshooting Required | [Backend URL](https://backend-pink-chi-28.vercel.app/) |
-
-### Known Issue: Backend HTTP 500 Error
-
-The backend has been successfully deployed to Vercel, and the deployment status shows **Ready**. However, accessing the backend URL currently returns:
+The backend deployment currently shows:
 
 ```text
 500 - FUNCTION INVOCATION FAILED
 ```
 
-**Possible causes under investigation:**
-- Backend function configuration.
+Although Vercel reports that deployment is Ready, the backend is still undergoing troubleshooting.
+
+Possible causes under investigation:
+
+- Backend serverless function configuration.
 - MongoDB database connection.
 - Missing environment variables.
 - Express.js serverless compatibility.
 - API routing configuration.
 
 ### Current Progress
+
 - [x] Frontend deployed on Vercel.
 - [x] Backend deployment completed.
 - [x] GitHub repository connected to Vercel.
@@ -110,5 +146,29 @@ The backend has been successfully deployed to Vercel, and the deployment status 
 - [ ] Frontend-backend API integration testing.
 - [ ] Complete end-to-end testing.
 
-**Note:** Backend troubleshooting is currently in progress. The application will be fully functional once the backend issue is resolved.
+**Note:** Backend troubleshooting is in progress. Deployment completion does not yet confirm that all backend API endpoints are operational.
 
+## 6. GitHub Submission
+
+Run these commands from the project root:
+
+```bash
+git add .
+git commit -m "Update project documentation"
+git push origin main
+```
+
+Do not commit `.env`, database credentials or `node_modules`.
+
+## 7. Important Note About the Examination PDF
+
+The functional requirements describe a Campus Facility Complaint Management System and specify complaint APIs.
+
+The evaluation table separately mentions:
+
+- Event REST APIs.
+- Student Registration REST APIs.
+
+The final submission paragraph says Campus Event Registration System.
+
+These labels conflict with the main problem statement. This implementation follows the detailed complaint-management requirements. Confirm with your instructor whether additional event/student-registration APIs are expected.
