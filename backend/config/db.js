@@ -1,8 +1,42 @@
+
 const mongoose = require("mongoose");
 
-async function connectDB() {
-  if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is missing in backend/.env");
-  await mongoose.connect(process.env.MONGODB_URI, { dbName: "CampusComplaintDB" });
-  console.log("MongoDB connected: CampusComplaintDB");
+let cached = global.mongoose;
+
+if (!cached) {
+  cached = global.mongoose = {
+    conn: null,
+    promise: null,
+  };
 }
+
+async function connectDB() {
+  if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI is missing");
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose
+      .connect(process.env.MONGODB_URI, {
+        dbName: "CampusComplaintDB",
+        serverSelectionTimeoutMS: 10000,
+      })
+      .then((mongooseInstance) => mongooseInstance)
+      .catch((error) => {
+        cached.promise = null;
+        throw error;
+      });
+  }
+
+  cached.conn = await cached.promise;
+
+  console.log("MongoDB connected successfully");
+
+  return cached.conn;
+}
+
 module.exports = connectDB;
