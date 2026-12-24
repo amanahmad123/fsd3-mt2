@@ -74,3 +74,41 @@ Do not commit `.env`, database credentials, or `node_modules`. Replace the foote
 
 ## Important note about the examination PDF
 The functional requirements describe a **Campus Facility Complaint Management System** and specify complaint APIs. The evaluation table separately mentions “Event REST APIs” and “Student Registration REST APIs”, and the final submission paragraph says “Campus Event Registration System”. These labels conflict with the main problem statement. This implementation follows the detailed complaint-management requirements. Ask your instructor whether those two evaluation rows are a typo or whether additional event/student-registration APIs are expected.
+
+
+
+## ⚠️ Deployment Status & Known Issues
+
+### Current Deployment
+
+| Component | Status | URL |
+|---|---|---|
+| Frontend | Deployed | [Live Frontend](https://frontend-iota-henna-33.vercel.app/) |
+| Backend | Deployed – Troubleshooting Required | [Backend URL](https://backend-pink-chi-28.vercel.app/) |
+
+### Known Issue: Backend HTTP 500 Error
+
+The backend has been successfully deployed to Vercel, and the deployment status shows **Ready**. However, accessing the backend URL currently returns:
+
+```text
+500 - FUNCTION INVOCATION FAILED
+```
+
+**Possible causes under investigation:**
+- Backend function configuration.
+- MongoDB database connection.
+- Missing environment variables.
+- Express.js serverless compatibility.
+- API routing configuration.
+
+### Current Progress
+- [x] Frontend deployed on Vercel.
+- [x] Backend deployment completed.
+- [x] GitHub repository connected to Vercel.
+- [ ] Backend runtime error investigation.
+- [ ] MongoDB connection verification.
+- [ ] Frontend-backend API integration testing.
+- [ ] Complete end-to-end testing.
+
+**Note:** Backend troubleshooting is currently in progress. The application will be fully functional once the backend issue is resolved.
+
